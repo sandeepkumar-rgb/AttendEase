@@ -20,18 +20,55 @@ import {
 
 import { firebaseConfig } from "./firebase-config.js";
 
-// Firebase initialization
+// ======================================
+// FIREBASE INITIALIZATION
+// ======================================
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// HTML elements
+// ======================================
+// FIREBASE CONFIGURATION VERIFICATION
+// ======================================
+
+console.log("========== FIREBASE CHECK ==========");
+
+console.log("Firebase Project:", firebaseConfig.projectId);
+
+console.log(
+  "API Key Loaded:",
+  !!firebaseConfig.apiKey
+);
+
+console.log(
+  "API Key Format:",
+  firebaseConfig.apiKey?.startsWith("AIza") ? "Valid format" : "Check API Key"
+);
+
+console.log(
+  "API Key Placeholder:",
+  firebaseConfig.apiKey?.includes("YOUR_ACTUAL_API_KEY")
+);
+
+console.log("Firebase Auth Initialized:", !!auth);
+console.log("Firestore Initialized:", !!db);
+
+console.log("====================================");
+
+// ======================================
+// HTML ELEMENTS
+// ======================================
+
 const loginForm = document.getElementById("loginForm");
 const signupForm = document.getElementById("signupForm");
 const forgotForm = document.getElementById("forgotForm");
 const message = document.getElementById("authMessage");
 
-// Display messages
+// ======================================
+// DISPLAY MESSAGES
+// ======================================
+
 function showMessage(text, type = "error") {
   if (!message) return;
 
@@ -39,25 +76,56 @@ function showMessage(text, type = "error") {
   message.className = `auth-message ${type}`;
 }
 
-// Firebase error handling
+// ======================================
+// FIREBASE ERROR HANDLING
+// ======================================
+
 function friendlyError(error) {
   const errors = {
-    "auth/invalid-email": "Please enter a valid email address.",
-    "auth/user-not-found": "No account found with this email.",
-    "auth/wrong-password": "Incorrect password.",
-    "auth/invalid-credential": "Email or password is incorrect.",
-    "auth/email-already-in-use": "This email is already registered. Please login.",
-    "auth/weak-password": "Password must contain at least 6 characters.",
-    "auth/too-many-requests": "Too many attempts. Please try again later.",
-    "auth/network-request-failed": "Network error. Check your internet connection.",
-    "auth/operation-not-allowed": "Enable Email/Password sign-in in Firebase Console.",
-    "permission-denied": "Firestore permission denied. Check your security rules."
+    "auth/invalid-email":
+      "Please enter a valid email address.",
+
+    "auth/user-not-found":
+      "No account found with this email.",
+
+    "auth/wrong-password":
+      "Incorrect password.",
+
+    "auth/invalid-credential":
+      "Email or password is incorrect.",
+
+    "auth/email-already-in-use":
+      "This email is already registered. Please login.",
+
+    "auth/weak-password":
+      "Password must contain at least 6 characters.",
+
+    "auth/too-many-requests":
+      "Too many attempts. Please try again later.",
+
+    "auth/network-request-failed":
+      "Network error. Check your internet connection.",
+
+    "auth/operation-not-allowed":
+      "Enable Email/Password sign-in in Firebase Console.",
+
+    "auth/invalid-api-key":
+      "Firebase API key is invalid. Check firebase-config.js.",
+
+    "auth/api-key-not-valid":
+      "Firebase API key is not valid. Check your configuration.",
+
+    "permission-denied":
+      "Firestore permission denied. Check your security rules."
   };
 
   return errors[error.code] || error.message || "Something went wrong.";
 }
 
-// Switch panels
+// ======================================
+// SWITCH AUTH PANELS
+// ======================================
+
 function showPanel(panelId) {
   document.querySelectorAll(".auth-panel").forEach(panel => {
     panel.hidden = true;
@@ -72,7 +140,10 @@ function showPanel(panelId) {
   showMessage("");
 }
 
-// Panel navigation
+// ======================================
+// PANEL NAVIGATION
+// ======================================
+
 document.querySelectorAll("[data-show]").forEach(link => {
   link.addEventListener("click", event => {
     event.preventDefault();
@@ -80,31 +151,53 @@ document.querySelectorAll("[data-show]").forEach(link => {
   });
 });
 
-// Check authentication state
+// ======================================
+// CHECK AUTHENTICATION STATE
+// ======================================
+
 onAuthStateChanged(auth, user => {
-  if (user && !window.location.pathname.endsWith("dashboard.html")) {
-    window.location.replace("dashboard.html");
+  if (
+    user &&
+    !window.location.pathname.endsWith("dashboard.html")
+  ) {
+    window.location.replace("../dashboard.html");
   }
 });
 
+// ======================================
 // SIGNUP
+// ======================================
+
 if (signupForm) {
   signupForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const firstName = document.getElementById("signupFirstName").value.trim();
-    const lastName = document.getElementById("signupLastName").value.trim();
-    const mobile = document.getElementById("signupMobile").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const password = document.getElementById("signupPassword").value;
-    const confirm = document.getElementById("confirmPassword").value;
+    const firstName =
+      document.getElementById("signupFirstName").value.trim();
+
+    const lastName =
+      document.getElementById("signupLastName").value.trim();
+
+    const mobile =
+      document.getElementById("signupMobile").value.trim();
+
+    const email =
+      document.getElementById("signupEmail").value.trim();
+
+    const password =
+      document.getElementById("signupPassword").value;
+
+    const confirm =
+      document.getElementById("confirmPassword").value;
 
     if (!firstName || !lastName) {
       return showMessage("Please enter first name and last name.");
     }
 
-    if (!/^[\p{L}\s'-]+$/u.test(firstName) ||
-        !/^[\p{L}\s'-]+$/u.test(lastName)) {
+    if (
+      !/^[\p{L}\s'-]+$/u.test(firstName) ||
+      !/^[\p{L}\s'-]+$/u.test(lastName)
+    ) {
       return showMessage("Please enter valid names.");
     }
 
@@ -128,14 +221,16 @@ if (signupForm) {
     }
 
     try {
-      // Create authentication account
+      // Create Firebase Authentication account
+
       const credential = await createUserWithEmailAndPassword(
         auth,
         email,
         password
       );
 
-      // Update display name
+      // Update user display name
+
       const displayName = `${firstName} ${lastName}`;
 
       await updateProfile(credential.user, {
@@ -143,6 +238,7 @@ if (signupForm) {
       });
 
       // Save user details in Firestore
+
       await setDoc(doc(db, "users", credential.user.uid), {
         firstName,
         lastName,
@@ -158,6 +254,7 @@ if (signupForm) {
 
     } catch (error) {
       console.error("Signup error:", error);
+
       showMessage(friendlyError(error));
 
       if (button) {
@@ -168,13 +265,19 @@ if (signupForm) {
   });
 }
 
+// ======================================
 // LOGIN
+// ======================================
+
 if (loginForm) {
   loginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
+    const email =
+      document.getElementById("loginEmail").value.trim();
+
+    const password =
+      document.getElementById("loginPassword").value;
 
     const button = loginForm.querySelector('button[type="submit"]');
 
@@ -184,12 +287,17 @@ if (loginForm) {
     }
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
 
       window.location.replace("../dashboard.html");
 
     } catch (error) {
       console.error("Login error:", error);
+
       showMessage(friendlyError(error));
 
       if (button) {
@@ -200,12 +308,17 @@ if (loginForm) {
   });
 }
 
+// ======================================
 // FORGOT PASSWORD
+// ======================================
+
 if (forgotForm) {
   forgotForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const email = document.getElementById("forgotEmail").value.trim();
+    const email =
+      document.getElementById("forgotEmail").value.trim();
+
     const button = forgotForm.querySelector('button[type="submit"]');
 
     if (button) {
@@ -223,6 +336,7 @@ if (forgotForm) {
 
     } catch (error) {
       console.error("Reset password error:", error);
+
       showMessage(friendlyError(error));
 
     } finally {
@@ -234,13 +348,21 @@ if (forgotForm) {
   });
 }
 
+// ======================================
 // LOGOUT FUNCTION
+// ======================================
+
 window.logoutUser = async function () {
   try {
     await signOut(auth);
-    window.location.replace("auth/login.html");
+
+    window.location.replace("auth/index.html");
+
   } catch (error) {
     console.error("Logout error:", error);
+
     alert(friendlyError(error));
   }
 };
+
+console.log("Firebase Authentication Script Loaded Successfully");

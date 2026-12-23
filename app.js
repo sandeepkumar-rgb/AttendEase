@@ -1,5 +1,5 @@
 // AttendEase - existing dashboard features + dated attendance and branch management
-const API_URL = window.ATTENDEASE_API_URL || 'http://localhost:3000/api/students';
+const API_URL = window.ATTENDEASE_API_URL || 'https://attendease-q5d5.onrender.com/api/students';
 let students = [];
 let activeStudentDetailId = null;
 let branches = [];

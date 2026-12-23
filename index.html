@@ -1,49 +1,189 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AttendEase | Login</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="auth/auth.css">
 </head>
+
 <body>
   <main class="auth-wrap">
+
     <div class="auth-brand">Attend<span>Ease</span></div>
+
     <section class="auth-card">
+
+      <!-- LOGIN FORM -->
       <form id="loginForm" class="auth-panel">
+
         <h1>Welcome back</h1>
-        <p class="auth-subtitle">Log in to manage your student attendance.</p>
-        <div class="auth-field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
-        <div class="auth-field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+        <p class="auth-subtitle">
+          Log in to manage your student attendance.
+        </p>
+
+        <div class="auth-field">
+          <label for="loginEmail">Email address</label>
+          <input id="loginEmail" type="email"
+            placeholder="you@example.com"
+            autocomplete="email" required>
+        </div>
+
+        <div class="auth-field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password" required>
+        </div>
+
         <button class="auth-submit" type="submit">Login</button>
-        <div class="auth-links"><a href="#" data-show="forgotForm">Forgot password?</a><a href="#" data-show="signupForm">Create account</a></div>
+
+        <div class="auth-links">
+          <a href="#" data-show="forgotForm">Forgot password?</a>
+          <a href="#" data-show="signupForm">Create account</a>
+        </div>
+
       </form>
 
+
+      <!-- CREATE ACCOUNT FORM -->
       <form id="signupForm" class="auth-panel" hidden>
+
         <h1>Create account</h1>
-        <p class="auth-subtitle">Sign up to start using AttendEase.</p>
-        <div class="auth-field"><label for="signupMobile">Mobile number</label><input id="signupMobile" type="tel" placeholder="10-digit mobile number" autocomplete="tel" required></div>
-        <div class="auth-field"><label for="signupEmail">Email address</label><input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
-        <div class="auth-field"><label for="signupPassword">Password</label><input id="signupPassword" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required></div>
-        <div class="auth-field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password" minlength="6" required></div>
-        <button class="auth-submit" type="submit">Create account</button>
-        <div class="auth-links"><a href="#" data-show="loginForm">Already have an account? Login</a></div>
+
+        <p class="auth-subtitle">
+          Sign up to start using AttendEase.
+        </p>
+
+        <!-- FIRST NAME -->
+        <div class="auth-field">
+          <label for="signupFirstName">First Name</label>
+          <input
+            id="signupFirstName"
+            type="text"
+            placeholder="Enter your first name"
+            autocomplete="given-name"
+            maxlength="40"
+            required>
+        </div>
+
+        <!-- LAST NAME -->
+        <div class="auth-field">
+          <label for="signupLastName">Last Name</label>
+          <input
+            id="signupLastName"
+            type="text"
+            placeholder="Enter your last name"
+            autocomplete="family-name"
+            maxlength="40"
+            required>
+        </div>
+
+        <!-- MOBILE NUMBER -->
+        <div class="auth-field">
+          <label for="signupMobile">Mobile number</label>
+          <input
+            id="signupMobile"
+            type="tel"
+            placeholder="10-digit mobile number"
+            autocomplete="tel"
+            required>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="auth-field">
+          <label for="signupEmail">Email address</label>
+          <input
+            id="signupEmail"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="auth-field">
+          <label for="signupPassword">Password</label>
+          <input
+            id="signupPassword"
+            type="password"
+            placeholder="At least 6 characters"
+            autocomplete="new-password"
+            minlength="6"
+            required>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="auth-field">
+          <label for="confirmPassword">Confirm password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            placeholder="Re-enter password"
+            autocomplete="new-password"
+            minlength="6"
+            required>
+        </div>
+
+        <button class="auth-submit" type="submit">
+          Create account
+        </button>
+
+        <div class="auth-links">
+          <a href="#" data-show="loginForm">
+            Already have an account? Login
+          </a>
+        </div>
+
       </form>
 
+
+      <!-- FORGOT PASSWORD FORM -->
       <form id="forgotForm" class="auth-panel" hidden>
+
         <h1>Reset password</h1>
-        <p class="auth-subtitle">Enter your registered email. Firebase will send a secure password reset link.</p>
-        <div class="auth-field"><label for="forgotEmail">Email address</label><input id="forgotEmail" type="email" placeholder="you@example.com" autocomplete="email" required></div>
-        <button class="auth-submit" type="submit">Send reset email</button>
-        <div class="auth-links"><a href="#" data-show="loginForm">Back to login</a></div>
+
+        <p class="auth-subtitle">
+          Enter your registered email. Firebase will send a secure password reset link.
+        </p>
+
+        <div class="auth-field">
+          <label for="forgotEmail">Email address</label>
+          <input
+            id="forgotEmail"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required>
+        </div>
+
+        <button class="auth-submit" type="submit">
+          Send reset email
+        </button>
+
+        <div class="auth-links">
+          <a href="#" data-show="loginForm">Back to login</a>
+        </div>
+
       </form>
+
       <p id="authMessage" class="auth-message" aria-live="polite"></p>
+
     </section>
-    <p class="auth-foot">Student Attendance Management System</p>
+
+    <p class="auth-foot">
+      Student Attendance Management System
+    </p>
+
   </main>
+
   <script type="module" src="auth/auth.js"></script>
+
 </body>
 </html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile & Settings | AttendEase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('attendease-theme')||'light';</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="profile">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span><span>Attend<span class="brand-accent">Ease</span><small>STUDENT MANAGEMENT</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+        <a class="nav-link" href="attendance.html"><i class="fa-regular fa-calendar-check"></i> Attendance</a>
+        <a class="nav-link" href="reports.html"><i class="fa-solid fa-chart-column"></i> Reports</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-icon"><i class="fa-regular fa-circle-question"></i></div><div><strong>Need help?</strong><small>Manage your class with ease.</small></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><p class="eyebrow">ACCOUNT</p><h1>Profile & Settings</h1><p class="page-subtitle">Manage your account details and appearance.</p></div><div class="topbar-right"><a class="text-link profile-back-link" href="dashboard.html"><i class="fa-solid fa-arrow-left"></i> Dashboard</a><div class="avatar">AD</div></div></header>
+      <section class="profile-hero panel">
+        <div class="profile-avatar-large" id="profileInitials">AD</div>
+        <div><p class="eyebrow">YOUR ACCOUNT</p><h2 id="profileHeading">Admin Profile</h2><p class="panel-description" id="profileEmailSummary">Loading account details...</p></div>
+      </section>
+      <section class="profile-layout">
+        <article class="panel profile-card" id="profile">
+          <div class="panel-heading"><div><p class="eyebrow">PERSONAL INFORMATION</p><h3>Edit profile</h3><p class="panel-description">Update the name shown in your AttendEase account.</p></div><span class="heading-icon"><i class="fa-regular fa-id-card"></i></span></div>
+          <form id="profileForm" class="profile-form">
+            <div class="field-wrap"><label for="profileName">User name</label><input class="form-input" id="profileName" type="text" maxlength="80" placeholder="Enter your name" required></div>
+            <div class="field-wrap"><label for="profileEmail">Email address</label><input class="form-input" id="profileEmail" type="email" placeholder="Enter email address" required></div>
+            <div class="field-wrap"><label for="profileMobile">Mobile number</label><input class="form-input" id="profileMobile" type="tel" placeholder="Not provided" disabled></div>
+            <p class="profile-note">Changing your email may require signing in again for security.</p>
+            <button class="primary-button" id="saveProfileButton" type="submit"><i class="fa-regular fa-floppy-disk"></i> Save changes</button>
+            <p class="profile-message" id="profileMessage" role="status"></p>
+          </form>
+        </article>
+        <article class="panel settings-card" id="settings">
+          <div class="panel-heading"><div><p class="eyebrow">PREFERENCES</p><h3>Settings</h3><p class="panel-description">Choose how AttendEase looks on this device.</p></div><span class="heading-icon"><i class="fa-solid fa-sliders"></i></span></div>
+          <div class="setting-row"><span class="setting-icon"><i class="fa-solid fa-palette"></i></span><div class="setting-copy"><strong>Appearance theme</strong><small>Switch between light and dark mode.</small></div><select id="themeSelect" class="form-input theme-select" aria-label="Appearance theme"><option value="light">Light theme</option><option value="dark">Dark theme</option></select></div>
+          <div class="theme-preview-row"><div class="theme-preview light-preview"><i class="fa-solid fa-sun"></i><span>Light</span></div><div class="theme-preview dark-preview"><i class="fa-solid fa-moon"></i><span>Dark</span></div></div>
+        </article>
+      </section>
+      <footer class="footer">AttendEase <span>•</span> Account settings</footer>
+    </main>
+  </div>
+  <script type="module" src="auth/auth-guard.js"></script>
+  <script type="module" src="auth/profile.js"></script>
+</body>
+</html>

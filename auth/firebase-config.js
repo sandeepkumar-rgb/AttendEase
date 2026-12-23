@@ -1,5 +1,5 @@
-export const firebaseConfig = {
-  apiKey: "YOUR_ACTUAL_API_KEY",
+const firebaseConfig = {
+  apiKey: "AIzaSyBTX480U9yEwE8L2XwWgBW6rsD5qc5r5zw",
   authDomain: "attendease-519a3.firebaseapp.com",
   projectId: "attendease-519a3",
   storageBucket: "attendease-519a3.firebasestorage.app",

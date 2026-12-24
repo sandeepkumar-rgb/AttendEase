@@ -1,8 +1,5 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
 import {
-  getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
@@ -12,48 +9,22 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import {
-  getFirestore,
   doc,
   setDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-import { firebaseConfig } from "./firebase-config.js";
+// Use the SAME Firebase instance from firebase-config.js
+import { auth, db, firebaseConfig } from "./firebase-config.js";
 
 // ======================================
-// FIREBASE INITIALIZATION
-// ======================================
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-// ======================================
-// FIREBASE CONFIGURATION VERIFICATION
+// FIREBASE VERIFICATION
 // ======================================
 
 console.log("========== FIREBASE CHECK ==========");
-
-console.log("Firebase Project:", firebaseConfig.projectId);
-
-console.log(
-  "API Key Loaded:",
-  !!firebaseConfig.apiKey
-);
-
-console.log(
-  "API Key Format:",
-  firebaseConfig.apiKey?.startsWith("AIza") ? "Valid format" : "Check API Key"
-);
-
-console.log(
-  "API Key Placeholder:",
-  firebaseConfig.apiKey?.includes("YOUR_ACTUAL_API_KEY")
-);
-
-console.log("Firebase Auth Initialized:", !!auth);
+console.log("Project:", firebaseConfig.projectId);
+console.log("Auth Initialized:", !!auth);
 console.log("Firestore Initialized:", !!db);
-
 console.log("====================================");
 
 // ======================================
@@ -77,46 +48,25 @@ function showMessage(text, type = "error") {
 }
 
 // ======================================
-// FIREBASE ERROR HANDLING
+// ERROR HANDLING
 // ======================================
 
 function friendlyError(error) {
   const errors = {
-    "auth/invalid-email":
-      "Please enter a valid email address.",
-
-    "auth/user-not-found":
-      "No account found with this email.",
-
-    "auth/wrong-password":
-      "Incorrect password.",
-
-    "auth/invalid-credential":
-      "Email or password is incorrect.",
-
-    "auth/email-already-in-use":
-      "This email is already registered. Please login.",
-
-    "auth/weak-password":
-      "Password must contain at least 6 characters.",
-
-    "auth/too-many-requests":
-      "Too many attempts. Please try again later.",
-
-    "auth/network-request-failed":
-      "Network error. Check your internet connection.",
-
-    "auth/operation-not-allowed":
-      "Enable Email/Password sign-in in Firebase Console.",
-
-    "auth/invalid-api-key":
-      "Firebase API key is invalid. Check firebase-config.js.",
-
-    "auth/api-key-not-valid":
-      "Firebase API key is not valid. Check your configuration.",
-
-    "permission-denied":
-      "Firestore permission denied. Check your security rules."
+    "auth/invalid-email": "Please enter a valid email address.",
+    "auth/user-not-found": "No account found with this email.",
+    "auth/wrong-password": "Incorrect password.",
+    "auth/invalid-credential": "Email or password is incorrect.",
+    "auth/email-already-in-use": "This email is already registered. Please login.",
+    "auth/weak-password": "Password must contain at least 6 characters.",
+    "auth/too-many-requests": "Too many attempts. Please try again later.",
+    "auth/network-request-failed": "Network error. Check your internet connection.",
+    "auth/operation-not-allowed": "Enable Email/Password sign-in in Firebase Console.",
+    "auth/invalid-api-key": "Firebase API key is invalid.",
+    "auth/api-key-not-valid": "Firebase API key is not valid.",
+    "permission-denied": "Firestore permission denied. Check Firestore Rules.",
+    "unavailable": "Firestore is unavailable. Check your internet connection.",
+    "failed-precondition": "Firestore database setup needs to be checked."
   };
 
   return errors[error.code] || error.message || "Something went wrong.";
@@ -152,7 +102,7 @@ document.querySelectorAll("[data-show]").forEach(link => {
 });
 
 // ======================================
-// CHECK AUTHENTICATION STATE
+// AUTHENTICATION STATE
 // ======================================
 
 onAuthStateChanged(auth, user => {
@@ -172,23 +122,12 @@ if (signupForm) {
   signupForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const firstName =
-      document.getElementById("signupFirstName").value.trim();
-
-    const lastName =
-      document.getElementById("signupLastName").value.trim();
-
-    const mobile =
-      document.getElementById("signupMobile").value.trim();
-
-    const email =
-      document.getElementById("signupEmail").value.trim();
-
-    const password =
-      document.getElementById("signupPassword").value;
-
-    const confirm =
-      document.getElementById("confirmPassword").value;
+    const firstName = document.getElementById("signupFirstName").value.trim();
+    const lastName = document.getElementById("signupLastName").value.trim();
+    const mobile = document.getElementById("signupMobile").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("confirmPassword").value;
 
     if (!firstName || !lastName) {
       return showMessage("Please enter first name and last name.");
@@ -221,39 +160,47 @@ if (signupForm) {
     }
 
     try {
-      // Create Firebase Authentication account
-
+      // 1. Create Authentication account
       const credential = await createUserWithEmailAndPassword(
         auth,
         email,
         password
       );
 
-      // Update user display name
-
+      const user = credential.user;
       const displayName = `${firstName} ${lastName}`;
 
-      await updateProfile(credential.user, {
-        displayName
+      console.log("Authentication account created:", user.uid);
+
+      // 2. Update display name
+      await updateProfile(user, {
+        displayName: displayName
       });
 
-      // Save user details in Firestore
+      // 3. Save profile in Firestore
+      const userRef = doc(db, "users", user.uid);
 
-      await setDoc(doc(db, "users", credential.user.uid), {
-        firstName,
-        lastName,
-        displayName,
+      await setDoc(userRef, {
+        uid: user.uid,
+        firstName: firstName,
+        lastName: lastName,
+        displayName: displayName,
         mobileNumber: mobile,
-        email,
+        email: email,
         createdAt: serverTimestamp()
       });
 
+      console.log("SUCCESS: User profile saved in Firestore!");
+
       showMessage("Account created successfully!", "success");
 
+      // 4. Redirect after successful Firestore save
       window.location.replace("../dashboard.html");
 
     } catch (error) {
-      console.error("Signup error:", error);
+      console.error("SIGNUP ERROR:", error);
+      console.error("ERROR CODE:", error.code);
+      console.error("ERROR MESSAGE:", error.message);
 
       showMessage(friendlyError(error));
 
@@ -273,11 +220,8 @@ if (loginForm) {
   loginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const email =
-      document.getElementById("loginEmail").value.trim();
-
-    const password =
-      document.getElementById("loginPassword").value;
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
     const button = loginForm.querySelector('button[type="submit"]');
 
@@ -287,17 +231,12 @@ if (loginForm) {
     }
 
     try {
-      await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
+      await signInWithEmailAndPassword(auth, email, password);
 
       window.location.replace("../dashboard.html");
 
     } catch (error) {
-      console.error("Login error:", error);
-
+      console.error("LOGIN ERROR:", error);
       showMessage(friendlyError(error));
 
       if (button) {
@@ -316,9 +255,7 @@ if (forgotForm) {
   forgotForm.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const email =
-      document.getElementById("forgotEmail").value.trim();
-
+    const email = document.getElementById("forgotEmail").value.trim();
     const button = forgotForm.querySelector('button[type="submit"]');
 
     if (button) {
@@ -335,8 +272,7 @@ if (forgotForm) {
       );
 
     } catch (error) {
-      console.error("Reset password error:", error);
-
+      console.error("RESET PASSWORD ERROR:", error);
       showMessage(friendlyError(error));
 
     } finally {
@@ -349,18 +285,16 @@ if (forgotForm) {
 }
 
 // ======================================
-// LOGOUT FUNCTION
+// LOGOUT
 // ======================================
 
 window.logoutUser = async function () {
   try {
     await signOut(auth);
-
     window.location.replace("auth/index.html");
 
   } catch (error) {
-    console.error("Logout error:", error);
-
+    console.error("LOGOUT ERROR:", error);
     alert(friendlyError(error));
   }
 };

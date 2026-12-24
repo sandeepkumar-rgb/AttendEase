@@ -266,7 +266,7 @@ if (forgotForm) {
     try {
       // Send reset email with custom action handler
       await sendPasswordResetEmail(auth, email, {
-        url: "https://attend-ease-backend-lovat.vercel.app/auth/index.html",
+        url: "https://attend-ease-backend-lovat.vercel.app/reset-password.html",
         handleCodeInApp: false
       });
 

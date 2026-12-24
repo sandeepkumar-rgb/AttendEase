@@ -8,9 +8,7 @@ import {
   confirmPasswordReset
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-import { firebaseConfig }
-from "./auth/firebase-config.js";
-
+import { firebaseConfig } from "./auth/firebase-config.js";
 // Firebase initialization
 const app = getApps().length
   ? getApps()[0]

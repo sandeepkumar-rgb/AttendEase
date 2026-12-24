@@ -14,7 +14,7 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-// Use the SAME Firebase instance from firebase-config.js
+// Use the SAME Firebase instance
 import { auth, db, firebaseConfig } from "./firebase-config.js";
 
 // ======================================
@@ -57,6 +57,7 @@ function friendlyError(error) {
     "auth/user-not-found": "No account found with this email.",
     "auth/wrong-password": "Incorrect password.",
     "auth/invalid-credential": "Email or password is incorrect.",
+    "auth/invalid-login-credentials": "Email or password is incorrect.",
     "auth/email-already-in-use": "This email is already registered. Please login.",
     "auth/weak-password": "Password must contain at least 6 characters.",
     "auth/too-many-requests": "Too many attempts. Please try again later.",
@@ -64,6 +65,7 @@ function friendlyError(error) {
     "auth/operation-not-allowed": "Enable Email/Password sign-in in Firebase Console.",
     "auth/invalid-api-key": "Firebase API key is invalid.",
     "auth/api-key-not-valid": "Firebase API key is not valid.",
+    "auth/permission-denied-on-the-service": "Firebase Authentication service denied this request. Check Google Cloud API permissions and API key restrictions.",
     "permission-denied": "Firestore permission denied. Check Firestore Rules.",
     "unavailable": "Firestore is unavailable. Check your internet connection.",
     "failed-precondition": "Firestore database setup needs to be checked."
@@ -160,7 +162,6 @@ if (signupForm) {
     }
 
     try {
-      // 1. Create Authentication account
       const credential = await createUserWithEmailAndPassword(
         auth,
         email,
@@ -170,40 +171,33 @@ if (signupForm) {
       const user = credential.user;
       const displayName = `${firstName} ${lastName}`;
 
-      console.log("Authentication account created:", user.uid);
-
-      // 2. Update display name
       await updateProfile(user, {
-        displayName: displayName
+        displayName
       });
 
-      // 3. Save profile in Firestore
       const userRef = doc(db, "users", user.uid);
 
       await setDoc(userRef, {
         uid: user.uid,
-        firstName: firstName,
-        lastName: lastName,
-        displayName: displayName,
+        firstName,
+        lastName,
+        displayName,
         mobileNumber: mobile,
-        email: email,
+        email,
         createdAt: serverTimestamp()
       });
 
-      console.log("SUCCESS: User profile saved in Firestore!");
-
       showMessage("Account created successfully!", "success");
 
-      // 4. Redirect after successful Firestore save
       window.location.replace("../dashboard.html");
 
     } catch (error) {
       console.error("SIGNUP ERROR:", error);
       console.error("ERROR CODE:", error.code);
-      console.error("ERROR MESSAGE:", error.message);
 
       showMessage(friendlyError(error));
 
+    } finally {
       if (button) {
         button.disabled = false;
         button.textContent = "Create Account";
@@ -239,6 +233,7 @@ if (loginForm) {
       console.error("LOGIN ERROR:", error);
       showMessage(friendlyError(error));
 
+    } finally {
       if (button) {
         button.disabled = false;
         button.textContent = "Login";
@@ -256,7 +251,12 @@ if (forgotForm) {
     event.preventDefault();
 
     const email = document.getElementById("forgotEmail").value.trim();
+
     const button = forgotForm.querySelector('button[type="submit"]');
+
+    if (!email) {
+      return showMessage("Please enter your email address.");
+    }
 
     if (button) {
       button.disabled = true;
@@ -264,15 +264,22 @@ if (forgotForm) {
     }
 
     try {
-      await sendPasswordResetEmail(auth, email);
+      // Send reset email with custom action handler
+      await sendPasswordResetEmail(auth, email, {
+        url: "https://attend-ease-backend-lovat.vercel.app/auth/index.html",
+        handleCodeInApp: false
+      });
 
       showMessage(
-        "Password reset email sent. Check your inbox.",
+        "Password reset email sent successfully! Please check your inbox.",
         "success"
       );
 
     } catch (error) {
       console.error("RESET PASSWORD ERROR:", error);
+      console.error("ERROR CODE:", error.code);
+      console.error("ERROR MESSAGE:", error.message);
+
       showMessage(friendlyError(error));
 
     } finally {
@@ -299,4 +306,4 @@ window.logoutUser = async function () {
   }
 };
 
-console.log("Firebase Authentication Script Loaded Successfully");
+console.log("AttendEase Authentication Script Loaded Successfully");

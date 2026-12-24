@@ -4,186 +4,323 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AttendEase | Login</title>
+  <title>AttendEase - Login</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-  <link rel="stylesheet" href="auth/auth.css">
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f5f6fb;
+      padding: 25px 20px;
+    }
+
+    .brand {
+      font-size: 32px;
+      font-weight: bold;
+      color: #172b4d;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .brand span {
+      color: #5b5ce2;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 525px;
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+    }
+
+    h2 {
+      color: #172b4d;
+      font-size: 29px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #858b99;
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    .auth-panel[hidden] {
+      display: none !important;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      margin: 9px 0;
+      border: 1px solid #dedfe5;
+      border-radius: 12px;
+      outline: none;
+      font-size: 16px;
+      background: white;
+    }
+
+    input:focus {
+      border-color: #5b5ce2;
+    }
+
+    input::placeholder {
+      color: #929292;
+    }
+
+    button {
+      width: 100%;
+      padding: 17px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #6259e8, #5754df);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #4846ce;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    a {
+      color: #5b5ce2;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .auth-message {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #d62828;
+      line-height: 1.5;
+    }
+
+    .auth-message.success {
+      color: #16803c;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 14px;
+      color: #a0a5b1;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 30px 24px;
+        border-radius: 20px;
+      }
+
+      .brand {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 25px;
+      }
+
+      .links {
+        justify-content: space-between;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <main class="auth-wrap">
 
-    <div class="auth-brand">Attend<span>Ease</span></div>
+  <div class="brand">
+    Attend<span>Ease</span>
+  </div>
 
-    <section class="auth-card">
+  <div class="container">
 
-      <!-- LOGIN FORM -->
-      <form id="loginForm" class="auth-panel">
+    <!-- LOGIN -->
+    <div id="loginPanel" class="auth-panel">
 
-        <h1>Welcome back</h1>
-        <p class="auth-subtitle">
-          Log in to manage your student attendance.
-        </p>
+      <h2>Welcome back</h2>
 
-        <div class="auth-field">
-          <label for="loginEmail">Email address</label>
-          <input id="loginEmail" type="email"
-            placeholder="you@example.com"
-            autocomplete="email" required>
-        </div>
+      <p class="subtitle">
+        Log in to manage your student attendance.
+      </p>
 
-        <div class="auth-field">
-          <label for="loginPassword">Password</label>
-          <input id="loginPassword" type="password"
-            placeholder="Enter your password"
-            autocomplete="current-password" required>
-        </div>
+      <form id="loginForm">
 
-        <button class="auth-submit" type="submit">Login</button>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Email address"
+          autocomplete="email"
+          required
+        >
 
-        <div class="auth-links">
-          <a href="#" data-show="forgotForm">Forgot password?</a>
-          <a href="#" data-show="signupForm">Create account</a>
-        </div>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
 
-      </form>
-
-
-      <!-- CREATE ACCOUNT FORM -->
-      <form id="signupForm" class="auth-panel" hidden>
-
-        <h1>Create account</h1>
-
-        <p class="auth-subtitle">
-          Sign up to start using AttendEase.
-        </p>
-
-        <!-- FIRST NAME -->
-        <div class="auth-field">
-          <label for="signupFirstName">First Name</label>
-          <input
-            id="signupFirstName"
-            type="text"
-            placeholder="Enter your first name"
-            autocomplete="given-name"
-            maxlength="40"
-            required>
-        </div>
-
-        <!-- LAST NAME -->
-        <div class="auth-field">
-          <label for="signupLastName">Last Name</label>
-          <input
-            id="signupLastName"
-            type="text"
-            placeholder="Enter your last name"
-            autocomplete="family-name"
-            maxlength="40"
-            required>
-        </div>
-
-        <!-- MOBILE NUMBER -->
-        <div class="auth-field">
-          <label for="signupMobile">Mobile number</label>
-          <input
-            id="signupMobile"
-            type="tel"
-            placeholder="10-digit mobile number"
-            autocomplete="tel"
-            required>
-        </div>
-
-        <!-- EMAIL -->
-        <div class="auth-field">
-          <label for="signupEmail">Email address</label>
-          <input
-            id="signupEmail"
-            type="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-            required>
-        </div>
-
-        <!-- PASSWORD -->
-        <div class="auth-field">
-          <label for="signupPassword">Password</label>
-          <input
-            id="signupPassword"
-            type="password"
-            placeholder="At least 6 characters"
-            autocomplete="new-password"
-            minlength="6"
-            required>
-        </div>
-
-        <!-- CONFIRM PASSWORD -->
-        <div class="auth-field">
-          <label for="confirmPassword">Confirm password</label>
-          <input
-            id="confirmPassword"
-            type="password"
-            placeholder="Re-enter password"
-            autocomplete="new-password"
-            minlength="6"
-            required>
-        </div>
-
-        <button class="auth-submit" type="submit">
-          Create account
-        </button>
-
-        <div class="auth-links">
-          <a href="#" data-show="loginForm">
-            Already have an account? Login
-          </a>
-        </div>
+        <button type="submit">Login</button>
 
       </form>
 
+      <div class="links">
+        <a href="#" data-show="forgotPanel">Forgot password?</a>
 
-      <!-- FORGOT PASSWORD FORM -->
-      <form id="forgotForm" class="auth-panel" hidden>
+        <a href="#" data-show="signupPanel">Create account</a>
+      </div>
 
-        <h1>Reset password</h1>
+    </div>
 
-        <p class="auth-subtitle">
-          Enter your registered email. Firebase will send a secure password reset link.
-        </p>
+    <!-- SIGNUP -->
+    <div id="signupPanel" class="auth-panel" hidden>
 
-        <div class="auth-field">
-          <label for="forgotEmail">Email address</label>
-          <input
-            id="forgotEmail"
-            type="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-            required>
-        </div>
+      <h2>Create account</h2>
 
-        <button class="auth-submit" type="submit">
-          Send reset email
-        </button>
+      <p class="subtitle">
+        Create your AttendEase account to manage attendance.
+      </p>
 
-        <div class="auth-links">
-          <a href="#" data-show="loginForm">Back to login</a>
-        </div>
+      <form id="signupForm">
+
+        <input
+          type="text"
+          id="signupFirstName"
+          placeholder="First name"
+          autocomplete="given-name"
+          required
+        >
+
+        <input
+          type="text"
+          id="signupLastName"
+          placeholder="Last name"
+          autocomplete="family-name"
+          required
+        >
+
+        <input
+          type="tel"
+          id="signupMobile"
+          placeholder="Mobile number"
+          autocomplete="tel"
+          required
+        >
+
+        <input
+          type="email"
+          id="signupEmail"
+          placeholder="Email address"
+          autocomplete="email"
+          required
+        >
+
+        <input
+          type="password"
+          id="signupPassword"
+          placeholder="Create password"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm password"
+          minlength="6"
+          autocomplete="new-password"
+          required
+        >
+
+        <button type="submit">Create Account</button>
 
       </form>
 
-      <p id="authMessage" class="auth-message" aria-live="polite"></p>
+      <div class="links">
+        <a href="#" data-show="loginPanel">Back to Login</a>
+      </div>
 
-    </section>
+    </div>
 
-    <p class="auth-foot">
-      Student Attendance Management System
-    </p>
+    <!-- FORGOT PASSWORD -->
+    <div id="forgotPanel" class="auth-panel" hidden>
 
-  </main>
+      <h2>Forgot password?</h2>
 
-  <script type="module" src="auth/auth.js"></script>
+      <p class="subtitle">
+        Enter your registered email address. We will send you a password reset link.
+      </p>
+
+      <form id="forgotForm">
+
+        <input
+          type="email"
+          id="forgotEmail"
+          placeholder="Registered email address"
+          autocomplete="email"
+          required
+        >
+
+        <button type="submit">Send Reset Link</button>
+
+      </form>
+
+      <div class="links">
+        <a href="#" data-show="loginPanel">Back to Login</a>
+      </div>
+
+    </div>
+
+    <div id="authMessage" class="auth-message"></div>
+
+  </div>
+
+  <div class="footer">
+    Student Attendance Management System
+  </div>
+
+  <script type="module" src="./auth.js"></script>
 
 </body>
 </html>
